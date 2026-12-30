@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume | Career AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #081225;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #111f38;
+            border: 1px solid #263c5d;
+            border-radius: 18px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #60a5fa;
+        }
+
+        p {
+            color: #b8c7dc;
+            line-height: 1.7;
+        }
+
+        a {
+            display: block;
+            padding: 14px;
+            margin-top: 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        a:hover {
+            background: #1d4ed8;
+        }
+
+        .back {
+            background: #263c5d;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Resume Center</h1>
+
+    <p>
+        Build your career with AI-powered resume analysis.
+        Upload your resume and discover your skills.
+    </p>
+
+    <a href="{{ url_for('resume_analyzer') }}">
+        Analyze My Resume
+    </a>
+
+    <a href="{{ url_for('dashboard') }}" class="back">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

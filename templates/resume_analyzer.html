@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analyzer | Career AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #081225;
+            color: white;
+            min-height: 100vh;
+            padding: 30px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 750px;
+            background: #111f38;
+            padding: 35px;
+            border-radius: 18px;
+            border: 1px solid #263c5d;
+        }
+
+        h1 {
+            color: #60a5fa;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #b8c7dc;
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .upload-box {
+            border: 2px dashed #3b82f6;
+            padding: 35px 20px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            background: #0b1830;
+            text-align: center;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            color: white;
+            margin-top: 20px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .message {
+            color: #fbbf24;
+            background: #332b16;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: #0b1830;
+            border: 1px solid #263c5d;
+            border-radius: 12px;
+        }
+
+        .result h2 {
+            color: #60a5fa;
+            margin-bottom: 18px;
+        }
+
+        .result pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            color: #e2e8f0;
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .back {
+            display: block;
+            color: #93c5fd;
+            margin-top: 25px;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .back:hover {
+            color: white;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Resume Analyzer</h1>
+
+    <p class="subtitle">
+        Upload your resume and let Gemini AI analyze
+        your skills, strengths and career opportunities.
+    </p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST"
+          action="{{ url_for('resume_analyzer') }}"
+          enctype="multipart/form-data">
+
+        <div class="upload-box">
+
+            <h3>Upload Your Resume</h3>
+
+            <p style="margin-top:12px; color:#b8c7dc;">
+                PDF format only (Maximum 5 MB)
+            </p>
+
+            <input
+                type="file"
+                name="resume"
+                accept=".pdf,application/pdf"
+                required
+            >
+
+        </div>
+
+        <button type="submit">
+            Analyze My Resume
+        </button>
+
+    </form>
+
+    {% if result %}
+
+    <div class="result">
+
+        <h2>AI Resume Analysis Result</h2>
+
+        <pre>{{ result }}</pre>
+
+    </div>
+
+    {% endif %}
+
+    <a class="back"
+       href="{{ url_for('dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

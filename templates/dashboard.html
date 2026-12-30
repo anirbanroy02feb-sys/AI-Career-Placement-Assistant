@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerAI | Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            Career<span>AI</span>
+        </div>
+
+        <p class="menu-heading">MENU</p>
+
+        <nav>
+            <a href="/dashboard" class="nav-item active">◫ Dashboard</a>
+            <a href="/resume" class="nav-item">▤ Resume Analyzer</a>
+            <a href="/career" class="nav-item">◎ Career Paths</a>
+            <a href="#" class="nav-item">◇ Interview Prep</a>
+            <a href="#" class="nav-item">⌘ Skill Assessment</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-avatar">A</div>
+            <div>
+                <strong>Student Account</strong>
+                <small>BCA AIML Student</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="welcome">WELCOME BACK 👋</p>
+                <h1>Student Dashboard</h1>
+            </div>
+            <div class="top-actions">
+                <button class="notification">♧</button>
+                <div class="profile-circle">A</div>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div>
+                <span class="tag">✦ YOUR AI CAREER COMPANION</span>
+                <h2>Build Your Future.<br>
+                    <span>Land Your Dream Job.</span>
+                </h2>
+                <p>Analyse your skills, improve your resume and prepare for your dream career with AI.</p>
+                <a href="/resume" class="primary-btn">Analyse My Resume →</a>
+            </div>
+            <div class="hero-art">
+                <div class="ai-symbol">✧</div>
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">◈</div>
+                <p>Career Readiness</p>
+                <h2>--</h2>
+                <small>Complete your profile to begin</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">⌘</div>
+                <p>Skills Identified</p>
+                <h2>0</h2>
+                <small>Upload your resume</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✧</div>
+                <p>Career Matches</p>
+                <h2>0</h2>
+                <small>Discover suitable roles</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">▤</div>
+                <p>Resume Score</p>
+                <h2>--</h2>
+                <small>Not analysed yet</small>
+            </div>
+
+        </section>
+
+        <section class="bottom-grid">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Get Started</h3>
+                    <span>YOUR NEXT STEPS</span>
+                </div>
+
+                <a href="/resume" class="action-item">
+                    <div class="action-icon">▤</div>
+                    <div>
+                        <strong>Analyse Your Resume</strong>
+                        <small>Get AI-powered feedback</small>
+                    </div>
+                    <span>→</span>
+                </a>
+
+                <a href="/career" class="action-item">
+                    <div class="action-icon">◎</div>
+                    <div>
+                        <strong>Explore Career Paths</strong>
+                        <small>Find your ideal career</small>
+                    </div>
+                    <span>→</span>
+                </a>
+
+                <a href="#" class="action-item">
+                    <div class="action-icon">◇</div>
+                    <div>
+                        <strong>Prepare For Interviews</strong>
+                        <small>Practise technical questions</small>
+                    </div>
+                    <span>→</span>
+                </a>
+            </div>
+
+            <div class="panel ai-panel">
+                <div class="ai-badge">✦ AI INSIGHT</div>
+                <h2>Your career journey starts here.</h2>
+                <p>Start by uploading your resume. CareerAI will help you identify your strengths and areas for improvement.</p>
+                <a href="/resume" class="secondary-btn">Get Started →</a>
+            </div>
+
+        </section>
+
+        <footer>
+            CareerAI © 2026 | AI-Powered Career Development Platform
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
